@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Валидация пользователя</title>
+    <style>
+        body { font-family: sans-serif; max-width: 500px; margin: 20px auto; line-height: 1.5; }
+        .field { margin-bottom: 10px; }
+        label { display: block; font-weight: bold; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; cursor: pointer; }
+        #result { margin-top: 20px; padding: 10px; border: 1px solid #ccc; white-space: pre-wrap; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h2>Создание пользователя</h2>
+    <form id="userForm">
+        <div class="field"><label>Email:</label><input type="email" name="Email"></div>
+        <div class="field"><label>Пароль (8+, месяц Eng, спецсимв, Ru+En):</label><input type="text" name="Password" ></div>
+        <div class="field"><label>Телефон (+7...):</label><input type="text" name="Phone" ></div>
+        <div class="field"><label>Дата рождения:</label><input type="date" name="BirthDate" ></div>
+        <div class="field"><label>Гендер:</label>
+            <select name="Gender"><option value="Мужчина">Мужчина</option><option value="Женщина">Женщина</option></select>
+        </div>
+        <div class="field"><label>Username (без цифр):</label><input type="text" name="Username" ></div>
+        <div class="field"><label>Картинка:</label><input type="file" name="Image"></div>
+        <button type="submit">Проверить</button>
+    </form>
+    <div id="result"></div>
+
+    <script>
+        document.getElementById('userForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const resDiv = document.getElementById('result');
+            resDiv.innerHTML = "Отправка...";
+            
+            try {
+                const response = await fetch('/api/user', {
+                    method: 'POST',
+                    body: new FormData(e.target)
+                });
+                const data = await response.json();
+                resDiv.innerHTML = response.ok ? 
+                    `<span style="color:green">Успех: ${JSON.stringify(data, null, 2)}</span>` : 
+                    `<span class="error">Ошибка: ${JSON.stringify(data, null, 2)}</span>`;
+            } catch (err) {
+                resDiv.innerHTML = `<span class="error">Ошибка сервера: ${err}</span>`;
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+dotnet add package FluentValidation.AspNetCore
+dotnet add package FluentValidation.AspNetCore
+dotnet run
